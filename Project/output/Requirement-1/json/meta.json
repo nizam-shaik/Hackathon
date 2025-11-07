@@ -1,0 +1,74 @@
+{
+  "title": "NeoBank Digital – Customer Onboarding & KYC Module",
+  "version": "1.0",
+  "date": "August 2025",
+  "db_suggestions": {
+    "User": {
+      "table": "users",
+      "columns": {
+        "id": "string",
+        "mobile_number": "string",
+        "email": "string /* email */",
+        "created_at": "timestamp",
+        "updated_at": "timestamp"
+      },
+      "indexes": [
+        "id"
+      ]
+    },
+    "Profile": {
+      "table": "profiles",
+      "columns": {
+        "id": "string",
+        "user_id": "string /* uuid */",
+        "personal_info": "string",
+        "address": "string",
+        "employment_details": "string"
+      },
+      "indexes": [
+        "id"
+      ]
+    },
+    "Document": {
+      "table": "documents",
+      "columns": {
+        "id": "string",
+        "user_id": "string /* uuid */",
+        "document_type": "string",
+        "file_path": "string",
+        "upload_date": "string",
+        "status": "string"
+      },
+      "indexes": [
+        "id"
+      ]
+    },
+    "KYCVerification": {
+      "table": "kycverifications",
+      "columns": {
+        "id": "string",
+        "user_id": "string /* uuid */",
+        "provider": "string /* uuid */",
+        "verification_date": "string",
+        "status": "string",
+        "result": "string"
+      },
+      "indexes": [
+        "id"
+      ]
+    },
+    "Esignature": {
+      "table": "esignatures",
+      "columns": {
+        "id": "string",
+        "user_id": "string /* uuid */",
+        "signature_date": "string",
+        "document_id": "string /* uuid */",
+        "status": "string"
+      },
+      "indexes": [
+        "id"
+      ]
+    }
+  }
+}

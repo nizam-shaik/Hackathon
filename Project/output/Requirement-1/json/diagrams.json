@@ -1,0 +1,8 @@
+{
+  "class_text": "classDiagram\nUser -- Profile : has\nUser -- Document : uploads\nUser -- KYCVerification : undergoes\nUser -- Esignature : signs",
+  "sequence_texts": [
+    "sequenceDiagram\nactor User\nUser->>System: As a user, I want to perform system actions effectively."
+  ],
+  "class_img_path": null,
+  "seq_img_paths": []
+}

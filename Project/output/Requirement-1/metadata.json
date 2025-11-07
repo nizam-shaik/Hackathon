@@ -1,0 +1,95 @@
+{
+  "requirement_name": "Requirement-1",
+  "pdf_path": "/Users/eedapriya/Downloads/2b84df06-f7ff-4d7a-8bd5-7bca320bc14e-a9b8023b-eb60-448e-8165-3fee5f121fba-main/Project/data/Requirement-1.pdf",
+  "generated_at": "2025-11-07T11:25:07.449389",
+  "config": {},
+  "outputs": {
+    "hld_md": "/Users/eedapriya/Downloads/2b84df06-f7ff-4d7a-8bd5-7bca320bc14e-a9b8023b-eb60-448e-8165-3fee5f121fba-main/Project/output/Requirement-1/hld/HLD.md",
+    "hld_html": "/Users/eedapriya/Downloads/2b84df06-f7ff-4d7a-8bd5-7bca320bc14e-a9b8023b-eb60-448e-8165-3fee5f121fba-main/Project/output/Requirement-1/hld/HLD.html",
+    "diagrams_html": "output/Requirement-1/diagrams/full_diagrams.html",
+    "risk_heatmap": "/Users/eedapriya/Downloads/2b84df06-f7ff-4d7a-8bd5-7bca320bc14e-a9b8023b-eb60-448e-8165-3fee5f121fba-main/Project/output/Requirement-1/diagrams/risk_heatmap.png",
+    "json": {
+      "extracted": "/Users/eedapriya/Downloads/2b84df06-f7ff-4d7a-8bd5-7bca320bc14e-a9b8023b-eb60-448e-8165-3fee5f121fba-main/Project/output/Requirement-1/json/extracted.json",
+      "authentication": "/Users/eedapriya/Downloads/2b84df06-f7ff-4d7a-8bd5-7bca320bc14e-a9b8023b-eb60-448e-8165-3fee5f121fba-main/Project/output/Requirement-1/json/authentication.json",
+      "integrations": "/Users/eedapriya/Downloads/2b84df06-f7ff-4d7a-8bd5-7bca320bc14e-a9b8023b-eb60-448e-8165-3fee5f121fba-main/Project/output/Requirement-1/json/integrations.json",
+      "domain": "/Users/eedapriya/Downloads/2b84df06-f7ff-4d7a-8bd5-7bca320bc14e-a9b8023b-eb60-448e-8165-3fee5f121fba-main/Project/output/Requirement-1/json/domain.json",
+      "behavior": "/Users/eedapriya/Downloads/2b84df06-f7ff-4d7a-8bd5-7bca320bc14e-a9b8023b-eb60-448e-8165-3fee5f121fba-main/Project/output/Requirement-1/json/behavior.json",
+      "diagrams": "/Users/eedapriya/Downloads/2b84df06-f7ff-4d7a-8bd5-7bca320bc14e-a9b8023b-eb60-448e-8165-3fee5f121fba-main/Project/output/Requirement-1/json/diagrams.json",
+      "meta": "/Users/eedapriya/Downloads/2b84df06-f7ff-4d7a-8bd5-7bca320bc14e-a9b8023b-eb60-448e-8165-3fee5f121fba-main/Project/output/Requirement-1/json/meta.json"
+    }
+  },
+  "meta": {
+    "title": "NeoBank Digital – Customer Onboarding & KYC Module",
+    "version": "1.0",
+    "date": "August 2025",
+    "db_suggestions": {
+      "User": {
+        "table": "users",
+        "columns": {
+          "id": "string",
+          "mobile_number": "string",
+          "email": "string /* email */",
+          "created_at": "timestamp",
+          "updated_at": "timestamp"
+        },
+        "indexes": [
+          "id"
+        ]
+      },
+      "Profile": {
+        "table": "profiles",
+        "columns": {
+          "id": "string",
+          "user_id": "string /* uuid */",
+          "personal_info": "string",
+          "address": "string",
+          "employment_details": "string"
+        },
+        "indexes": [
+          "id"
+        ]
+      },
+      "Document": {
+        "table": "documents",
+        "columns": {
+          "id": "string",
+          "user_id": "string /* uuid */",
+          "document_type": "string",
+          "file_path": "string",
+          "upload_date": "string",
+          "status": "string"
+        },
+        "indexes": [
+          "id"
+        ]
+      },
+      "KYCVerification": {
+        "table": "kycverifications",
+        "columns": {
+          "id": "string",
+          "user_id": "string /* uuid */",
+          "provider": "string /* uuid */",
+          "verification_date": "string",
+          "status": "string",
+          "result": "string"
+        },
+        "indexes": [
+          "id"
+        ]
+      },
+      "Esignature": {
+        "table": "esignatures",
+        "columns": {
+          "id": "string",
+          "user_id": "string /* uuid */",
+          "signature_date": "string",
+          "document_id": "string /* uuid */",
+          "status": "string"
+        },
+        "indexes": [
+          "id"
+        ]
+      }
+    }
+  }
+}

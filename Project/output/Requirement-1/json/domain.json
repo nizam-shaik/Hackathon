@@ -1,0 +1,35 @@
+{
+  "entities": [],
+  "apis": [],
+  "diagram_plan": {
+    "class": {
+      "nodes": [],
+      "relations": [
+        {
+          "from": "User",
+          "to": "Profile",
+          "type": "one-to-one",
+          "label": "has"
+        },
+        {
+          "from": "User",
+          "to": "Document",
+          "type": "one-to-many",
+          "label": "uploads"
+        },
+        {
+          "from": "User",
+          "to": "KYCVerification",
+          "type": "one-to-many",
+          "label": "undergoes"
+        },
+        {
+          "from": "User",
+          "to": "Esignature",
+          "type": "one-to-many",
+          "label": "signs"
+        }
+      ]
+    }
+  }
+}

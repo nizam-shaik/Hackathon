@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <style>
+    :root { --pad: 24px; }
+    @media print { a[href]:after { content: ""; } }
+    body{margin:var(--pad);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu;line-height:1.4}
+    h1{margin-top:0}
+    .mermaid{max-width:100%; margin:16px 0;}
+    .toolbar{position:sticky;top:0;background:#fff;padding-bottom:8px;margin-bottom:16px;border-bottom:1px solid #eee}
+    .btn{padding:8px 12px;border:1px solid #ddd;border-radius:8px;background:#f7f7f7;cursor:pointer}
+    .meta{color:#555;margin-top:12px}
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+  <h1>HLD Diagrams - Requirement-1</h1>
+  <h3 style='margin:8px 0'>class_diagram</h3>
+<div class='mermaid'>
+classDiagram
+User -- Profile : has
+User -- Document : uploads
+User -- KYCVerification : undergoes
+User -- Esignature : signs
+</div>
+<h3 style='margin:8px 0'>sequence_1</h3>
+<div class='mermaid'>
+sequenceDiagram
+actor User
+User->>System: As a user, I want to perform system actions effectively.
+</div>
+  <div class="meta">Generated</div>
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: "default" });
+  await mermaid.run();
+</script>
+</body>
+</html>

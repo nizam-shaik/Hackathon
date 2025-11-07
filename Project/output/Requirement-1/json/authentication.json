@@ -1,0 +1,15 @@
+{
+  "actors": [
+    "customer",
+    "compliance officer"
+  ],
+  "flows": [
+    "OAuth2.0",
+    "MFA",
+    "OTP"
+  ],
+  "idp_options": [
+    "Auth0"
+  ],
+  "threats": []
+}

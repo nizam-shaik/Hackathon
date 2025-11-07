@@ -1,0 +1,68 @@
+[
+  {
+    "system": "Onfido",
+    "purpose": "identity verification",
+    "protocol": "API",
+    "auth": "OAuth2.0",
+    "endpoints": [],
+    "data_contract": {
+      "inputs": [],
+      "outputs": []
+    }
+  },
+  {
+    "system": "Trulioo",
+    "purpose": "identity verification",
+    "protocol": "API",
+    "auth": "OAuth2.0",
+    "endpoints": [],
+    "data_contract": {
+      "inputs": [],
+      "outputs": []
+    }
+  },
+  {
+    "system": "Aadhaar API",
+    "purpose": "identity verification",
+    "protocol": "API",
+    "auth": "OAuth2.0",
+    "endpoints": [],
+    "data_contract": {
+      "inputs": [],
+      "outputs": []
+    }
+  },
+  {
+    "system": "Document OCR & Validation Service",
+    "purpose": "N/A",
+    "protocol": "HTTPS",
+    "auth": "OAuth2.0",
+    "endpoints": [],
+    "data_contract": {
+      "inputs": [],
+      "outputs": []
+    }
+  },
+  {
+    "system": "Notification Service",
+    "purpose": "SMS/Email OTP",
+    "protocol": "HTTPS",
+    "auth": "OAuth2.0",
+    "endpoints": [],
+    "data_contract": {
+      "inputs": [],
+      "outputs": []
+    }
+  },
+  {
+    "system": "E-Signature Provider",
+    "purpose": "N/A",
+    "protocol": "HTTPS",
+    "auth": "OAuth2.0",
+    "endpoints": [],
+    "data_contract": {
+      "inputs": [],
+      "outputs": []
+    }
+  }
+]

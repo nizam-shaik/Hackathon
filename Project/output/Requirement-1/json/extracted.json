@@ -1,0 +1,82 @@
+{
+  "markdown": "# NeoBank Digital – Customer Onboarding & KYC Module\n\n## 1. Document Control\n\n*   Version: 1.0\n*   Date: August 2025\n*   Author: Product Team – NeoBank Digital\n*   Reviewed By: Compliance & Engineering Leads\n*   Approved By: Chief Product Officer\n\n## 2. Executive Summary\n\nThe Customer Onboarding & KYC Module aims to provide a seamless, secure, and compliant digital onboarding experience for new customers. It enables account creation, identity verification, and regulatory KYC (Know Your Customer) checks with minimal friction, ensuring high conversion rates while maintaining security and compliance.\n\n## 3. Objectives\n\n*   Reduce onboarding drop-off rate by 30% in the first 6 months.\n*   Achieve regulatory compliance across all operating regions (KYC/AML).\n*   Provide a mobile-first, intuitive customer journey.\n*   Ensure secure storage and transmission of personal documents.\n\n## 4. Scope\n\n**In-Scope**\n\n*   Digital account creation via web & mobile\n*   Customer profile creation and validation\n*   Document upload (ID proof, address proof, income proof)\n*   Automated KYC verification through third-party providers\n*   Support for biometric authentication\n*   E-signature for regulatory compliance\n\n**Out-of-Scope**\n\n*   Loan approval & disbursal processes\n*   Credit scoring and risk profiling\n*   Fraud detection (separate module)\n\n## 5. Key Features\n\n1.  User Registration – mobile/email sign-up, OTP verification\n2.  Profile Setup – personal info, address, employment details\n3.  Document Upload – passport, national ID, utility bills (JPEG/PNG/PDF)\n4.  KYC Verification – integration with identity verification APIs\n5.  Biometric Authentication – optional step for mobile devices\n6.  E-Signature – for consent and compliance agreements\n7.  Progress Tracker – shows onboarding completion percentage\n\n## 6. User Stories\n\n*   As a new customer, I want to sign up with my mobile number so that I can quickly start the onboarding process.\n*   As a customer, I want to upload my ID and address documents so that my identity can be verified digitally.\n*   As a compliance officer, I want to ensure KYC is performed via verified providers so that the bank complies with AML regulations.\n*   As a returning customer, I want to resume onboarding where I left off so I don’t have to start over.\n\n## 7. Integrations\n\n*   Identity Verification Service (Onfido, Trulioo, Aadhaar API)\n*   Document OCR & Validation Service\n*   Notification Service (SMS/Email OTP)\n*   E-Signature Provider\n\n## 8. Authentication & Security\n\n*   Authentication: OAuth2.0 with MFA (mobile/email OTP)\n*   Biometric support: Face ID / Fingerprint for mobile devices\n*   Data Encryption: AES-256 at rest, TLS 1.3 in transit\n*   PII Handling: Masking & tokenization in logs\n\n## 9. Non-Functional Requirements (NFRs)\n\n*   Performance: Onboarding process must complete in under 5 minutes\n*   Availability: 99.9% uptime\n*   Scalability: Support 100,000 concurrent onboarding sessions\n*   Compliance: GDPR, CCPA, AML/KYC regulations\n*   Security: Encrypted databases with role-based access\n\n## 10. Risks & Mitigations\n\n| Risk                       | Impact             | Mitigation                                                                |\n| -------------------------- | ------------------ | ------------------------------------------------------------------------- |\n| High document upload failures | Users drop-off     | Implement retry & multiple file format support                            |\n| Regulatory non-compliance  | Legal fines        | Regular compliance audits, vendor certification                             |\n| Biometric mismatch         | Customer frustration | Provide fallback to OTP verification                                       |\n| Identity fraud attempts    | Financial risk     | Third-party KYC with fraud detection signals                                |\n\n## 11. Success Metrics\n\n*   Onboarding Conversion Rate: ≥ 70%\n*   Verification Accuracy: ≥ 95%\n*   Drop-off Rate: ≤ 10%\n*   Average Completion Time: ≤ 5 minutes\n\n## 12. Dependencies\n\n*   Availability of third-party KYC API providers\n*   Integration with notification and e-signature vendors\n*   Compliance review and approval by legal team\n\n## 13. Timeline & Milestones\n\n*   Week 1–2: Requirement gathering & design\n*   Week 3–4: API integration with KYC provider\n*   Week 5–6: UI/UX development for onboarding flow\n*   Week 7: Internal testing\n*   Week 8: UAT & compliance sign-off\n*   Week 9: Production rollout\n\n## 14. Appendix\n\n*   Glossary of Terms: KYC, AML, PII\n*   Reference Standards: FATF KYC guidelines, GDPR, RBI regulations",
+  "meta": {
+    "title": "NeoBank Digital – Customer Onboarding & KYC Module",
+    "version": "1.0",
+    "date": "August 2025",
+    "db_suggestions": {
+      "User": {
+        "table": "users",
+        "columns": {
+          "id": "string",
+          "mobile_number": "string",
+          "email": "string /* email */",
+          "created_at": "timestamp",
+          "updated_at": "timestamp"
+        },
+        "indexes": [
+          "id"
+        ]
+      },
+      "Profile": {
+        "table": "profiles",
+        "columns": {
+          "id": "string",
+          "user_id": "string /* uuid */",
+          "personal_info": "string",
+          "address": "string",
+          "employment_details": "string"
+        },
+        "indexes": [
+          "id"
+        ]
+      },
+      "Document": {
+        "table": "documents",
+        "columns": {
+          "id": "string",
+          "user_id": "string /* uuid */",
+          "document_type": "string",
+          "file_path": "string",
+          "upload_date": "string",
+          "status": "string"
+        },
+        "indexes": [
+          "id"
+        ]
+      },
+      "KYCVerification": {
+        "table": "kycverifications",
+        "columns": {
+          "id": "string",
+          "user_id": "string /* uuid */",
+          "provider": "string /* uuid */",
+          "verification_date": "string",
+          "status": "string",
+          "result": "string"
+        },
+        "indexes": [
+          "id"
+        ]
+      },
+      "Esignature": {
+        "table": "esignatures",
+        "columns": {
+          "id": "string",
+          "user_id": "string /* uuid */",
+          "signature_date": "string",
+          "document_id": "string /* uuid */",
+          "status": "string"
+        },
+        "indexes": [
+          "id"
+        ]
+      }
+    }
+  },
+  "schema_version": "1.0",
+  "generated_at": "2025-11-07T11:20:43.223446",
+  "source": {
+    "path": "/Users/eedapriya/Downloads/2b84df06-f7ff-4d7a-8bd5-7bca320bc14e-a9b8023b-eb60-448e-8165-3fee5f121fba-main/Project/data/Requirement-1.pdf"
+  }
+}

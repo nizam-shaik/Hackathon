@@ -1,0 +1,287 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>HLD - Requirement-1</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu;padding:24px;max-width:1000px;margin:auto;}
+h1{font-size:1.8rem}
+pre{background:#f6f6f6;padding:12px;overflow:auto;border-radius:8px}
+code{font-family:monospace}
+.table-of-contents{margin-bottom:20px}
+.diagram{max-width:100%}
+</style>
+</head>
+<body>
+<h1>High-Level Design — Requirement-1</h1>
+<p><em>Generated: 2025-11-07T11:25:07.356234</em></p>
+<h1 id="high-level-design-requirement-1">High-Level Design — Requirement-1</h1>
+<p><em>Generated on 2025-11-07 16:55:07</em></p>
+<h2 id="extracted-requirements-from-prd">Extracted Requirements (from PRD)</h2>
+<h1 id="neobank-digital-customer-onboarding-kyc-module">NeoBank Digital – Customer Onboarding &amp; KYC Module</h1>
+<h2 id="1-document-control">1. Document Control</h2>
+<ul>
+<li>Version: 1.0</li>
+<li>Date: August 2025</li>
+<li>Author: Product Team – NeoBank Digital</li>
+<li>Reviewed By: Compliance &amp; Engineering Leads</li>
+<li>Approved By: Chief Product Officer</li>
+</ul>
+<h2 id="2-executive-summary">2. Executive Summary</h2>
+<p>The Customer Onboarding &amp; KYC Module aims to provide a seamless, secure, and compliant digital onboarding experience for new customers. It enables account creation, identity verification, and regulatory KYC (Know Your Customer) checks with minimal friction, ensuring high conversion rates while maintaining security and compliance.</p>
+<h2 id="3-objectives">3. Objectives</h2>
+<ul>
+<li>Reduce onboarding drop-off rate by 30% in the first 6 months.</li>
+<li>Achieve regulatory compliance across all operating regions (KYC/AML).</li>
+<li>Provide a mobile-first, intuitive customer journey.</li>
+<li>Ensure secure storage and transmission of personal documents.</li>
+</ul>
+<h2 id="4-scope">4. Scope</h2>
+<p><strong>In-Scope</strong></p>
+<ul>
+<li>Digital account creation via web &amp; mobile</li>
+<li>Customer profile creation and validation</li>
+<li>Document upload (ID proof, address proof, income proof)</li>
+<li>Automated KYC verification through third-party providers</li>
+<li>Support for biometric authentication</li>
+<li>E-signature for regulatory compliance</li>
+</ul>
+<p><strong>Out-of-Scope</strong></p>
+<ul>
+<li>Loan approval &amp; disbursal processes</li>
+<li>Credit scoring and risk profiling</li>
+<li>Fraud detection (separate module)</li>
+</ul>
+<h2 id="5-key-features">5. Key Features</h2>
+<ol>
+<li>User Registration – mobile/email sign-up, OTP verification</li>
+<li>Profile Setup – personal info, address, employment details</li>
+<li>Document Upload – passport, national ID, utility bills (JPEG/PNG/PDF)</li>
+<li>KYC Verification – integration with identity verification APIs</li>
+<li>Biometric Authentication – optional step for mobile devices</li>
+<li>E-Signature – for consent and compliance agreements</li>
+<li>Progress Tracker – shows onboarding completion percentage</li>
+</ol>
+<h2 id="6-user-stories">6. User Stories</h2>
+<ul>
+<li>As a new customer, I want to sign up with my mobile number so that I can quickly start the onboarding process.</li>
+<li>As a customer, I want to upload my ID and address documents so that my identity can be verified digitally.</li>
+<li>As a compliance officer, I want to ensure KYC is performed via verified providers so that the bank complies with AML regulations.</li>
+<li>As a returning customer, I want to resume onboarding where I left off so I don’t have to start over.</li>
+</ul>
+<h2 id="7-integrations">7. Integrations</h2>
+<ul>
+<li>Identity Verification Service (Onfido, Trulioo, Aadhaar API)</li>
+<li>Document OCR &amp; Validation Service</li>
+<li>Notification Service (SMS/Email OTP)</li>
+<li>E-Signature Provider</li>
+</ul>
+<h2 id="8-authentication-security">8. Authentication &amp; Security</h2>
+<ul>
+<li>Authentication: OAuth2.0 with MFA (mobile/email OTP)</li>
+<li>Biometric support: Face ID / Fingerprint for mobile devices</li>
+<li>Data Encryption: AES-256 at rest, TLS 1.3 in transit</li>
+<li>PII Handling: Masking &amp; tokenization in logs</li>
+</ul>
+<h2 id="9-non-functional-requirements-nfrs">9. Non-Functional Requirements (NFRs)</h2>
+<ul>
+<li>Performance: Onboarding process must complete in under 5 minutes</li>
+<li>Availability: 99.9% uptime</li>
+<li>Scalability: Support 100,000 concurrent onboarding sessions</li>
+<li>Compliance: GDPR, CCPA, AML/KYC regulations</li>
+<li>Security: Encrypted databases with role-based access</li>
+</ul>
+<h2 id="10-risks-mitigations">10. Risks &amp; Mitigations</h2>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Impact</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>High document upload failures</td>
+<td>Users drop-off</td>
+<td>Implement retry &amp; multiple file format support</td>
+</tr>
+<tr>
+<td>Regulatory non-compliance</td>
+<td>Legal fines</td>
+<td>Regular compliance audits, vendor certification</td>
+</tr>
+<tr>
+<td>Biometric mismatch</td>
+<td>Customer frustration</td>
+<td>Provide fallback to OTP verification</td>
+</tr>
+<tr>
+<td>Identity fraud attempts</td>
+<td>Financial risk</td>
+<td>Third-party KYC with fraud detection signals</td>
+</tr>
+</tbody>
+</table>
+<h2 id="11-success-metrics">11. Success Metrics</h2>
+<ul>
+<li>Onboarding Conversion Rate: ≥ 70%</li>
+<li>Verification Accuracy: ≥ 95%</li>
+<li>Drop-off Rate: ≤ 10%</li>
+<li>Average Completion Time: ≤ 5 minutes</li>
+</ul>
+<h2 id="12-dependencies">12. Dependencies</h2>
+<ul>
+<li>Availability of third-party KYC API providers</li>
+<li>Integration with notification and e-signature vendors</li>
+<li>Compliance review and approval by legal team</li>
+</ul>
+<h2 id="13-timeline-milestones">13. Timeline &amp; Milestones</h2>
+<ul>
+<li>Week 1–2: Requirement gathering &amp; design</li>
+<li>Week 3–4: API integration with KYC provider</li>
+<li>Week 5–6: UI/UX development for onboarding flow</li>
+<li>Week 7: Internal testing</li>
+<li>Week 8: UAT &amp; compliance sign-off</li>
+<li>Week 9: Production rollout</li>
+</ul>
+<h2 id="14-appendix">14. Appendix</h2>
+<ul>
+<li>Glossary of Terms: KYC, AML, PII</li>
+<li>Reference Standards: FATF KYC guidelines, GDPR, RBI regulations</li>
+</ul>
+<h2 id="authentication">Authentication</h2>
+<pre><code class="language-json">{
+  &quot;actors&quot;: [
+    &quot;customer&quot;,
+    &quot;compliance officer&quot;
+  ],
+  &quot;flows&quot;: [
+    &quot;OAuth2.0&quot;,
+    &quot;MFA&quot;,
+    &quot;OTP&quot;
+  ],
+  &quot;idp_options&quot;: [
+    &quot;Auth0&quot;
+  ],
+  &quot;threats&quot;: []
+}
+</code></pre>
+<h2 id="integrations">Integrations</h2>
+<pre><code class="language-json">[
+  {
+    &quot;system&quot;: &quot;Onfido&quot;,
+    &quot;purpose&quot;: &quot;identity verification&quot;,
+    &quot;protocol&quot;: &quot;API&quot;,
+    &quot;auth&quot;: &quot;OAuth2.0&quot;,
+    &quot;endpoints&quot;: [],
+    &quot;data_contract&quot;: {
+      &quot;inputs&quot;: [],
+      &quot;outputs&quot;: []
+    }
+  },
+  {
+    &quot;system&quot;: &quot;Trulioo&quot;,
+    &quot;purpose&quot;: &quot;identity verification&quot;,
+    &quot;protocol&quot;: &quot;API&quot;,
+    &quot;auth&quot;: &quot;OAuth2.0&quot;,
+    &quot;endpoints&quot;: [],
+    &quot;data_contract&quot;: {
+      &quot;inputs&quot;: [],
+      &quot;outputs&quot;: []
+    }
+  },
+  {
+    &quot;system&quot;: &quot;Aadhaar API&quot;,
+    &quot;purpose&quot;: &quot;identity verification&quot;,
+    &quot;protocol&quot;: &quot;API&quot;,
+    &quot;auth&quot;: &quot;OAuth2.0&quot;,
+    &quot;endpoints&quot;: [],
+    &quot;data_contract&quot;: {
+      &quot;inputs&quot;: [],
+      &quot;outputs&quot;: []
+    }
+  },
+  {
+    &quot;system&quot;: &quot;Document OCR &amp; Validation Service&quot;,
+    &quot;purpose&quot;: &quot;N/A&quot;,
+    &quot;protocol&quot;: &quot;HTTPS&quot;,
+    &quot;auth&quot;: &quot;OAuth2.0&quot;,
+    &quot;endpoints&quot;: [],
+    &quot;data_contract&quot;: {
+      &quot;inputs&quot;: [],
+      &quot;outputs&quot;: []
+    }
+  },
+  {
+    &quot;system&quot;: &quot;Notification Service&quot;,
+    &quot;purpose&quot;: &quot;SMS/Email OTP&quot;,
+    &quot;protocol&quot;: &quot;HTTPS&quot;,
+    &quot;auth&quot;: &quot;OAuth2.0&quot;,
+    &quot;endpoints&quot;: [],
+    &quot;data_contract&quot;: {
+      &quot;inputs&quot;: [],
+      &quot;outputs&quot;: []
+    }
+  },
+  {
+    &quot;system&quot;: &quot;E-Signature Provider&quot;,
+    &quot;purpose&quot;: &quot;N/A&quot;,
+    &quot;protocol&quot;: &quot;HTTPS&quot;,
+    &quot;auth&quot;: &quot;OAuth2.0&quot;,
+    &quot;endpoints&quot;: [],
+    &quot;data_contract&quot;: {
+      &quot;inputs&quot;: [],
+      &quot;outputs&quot;: []
+    }
+  }
+]
+</code></pre>
+<h2 id="domain-entities">Domain Entities</h2>
+<pre><code class="language-json">[]
+</code></pre>
+<h2 id="apis">APIs</h2>
+<pre><code class="language-json">[]
+</code></pre>
+<h2 id="diagrams">Diagrams</h2>
+<h3 id="class-diagram">Class Diagram</h3>
+<pre><code class="language-mermaid">classDiagram
+User -- Profile : has
+User -- Document : uploads
+User -- KYCVerification : undergoes
+User -- Esignature : signs
+</code></pre>
+<h4 id="sequence-diagrams">Sequence Diagrams</h4>
+<h3 id="sequence-1">Sequence #1</h3>
+<pre><code class="language-mermaid">sequenceDiagram
+actor User
+User-&gt;&gt;System: As a user, I want to perform system actions effectively.
+</code></pre>
+<h2 id="use-cases">Use Cases</h2>
+<pre><code class="language-json">[
+  &quot;As a user, I want to perform system actions effectively.&quot;
+]
+</code></pre>
+<h2 id="non-functional-requirements-nfrs">Non-Functional Requirements (NFRs)</h2>
+<pre><code class="language-json">{
+  &quot;performance&quot;: [],
+  &quot;operability&quot;: [],
+  &quot;security&quot;: [],
+  &quot;reliability&quot;: []
+}
+</code></pre>
+<h2 id="risks-assumptions">Risks &amp; Assumptions</h2>
+<pre><code class="language-json">[
+  {
+    &quot;id&quot;: &quot;RISK-DEFAULT&quot;,
+    &quot;desc&quot;: &quot;Potential system reliability or compliance issue.&quot;,
+    &quot;assumption&quot;: &quot;Operational risk under load conditions.&quot;,
+    &quot;mitigation&quot;: &quot;Add monitoring and fallback mechanisms.&quot;,
+    &quot;impact&quot;: 3,
+    &quot;likelihood&quot;: 3
+  }
+]
+</code></pre>
+</body>
+</html>
